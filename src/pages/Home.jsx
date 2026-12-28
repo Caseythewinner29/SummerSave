@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { base44 } from "@/api/base44Client";
+import { localClient } from "@/api/localClient";
 import { Wallet, PiggyBank, TrendingUp } from "lucide-react";
 import StatCard from "@/components/StatCard";
 import EntryForm from "@/components/EntryForm";
@@ -18,8 +18,8 @@ export default function Home() {
     setLoading(true);
     try {
       const [entryList, settingsList] = await Promise.all([
-        base44.entities.IncomeEntry.list("-date", 500),
-        base44.entities.Settings.list(),
+        localClient.entities.IncomeEntry.list("-date", 500),
+        localClient.entities.Settings.list(),
       ]);
       setEntries(entryList || []);
       if (settingsList && settingsList.length > 0) {
@@ -50,14 +50,14 @@ export default function Home() {
   const spendable = total - allocated;
 
   const handleAdd = async (data) => {
-    await base44.entities.IncomeEntry.create(data);
+    await localClient.entities.IncomeEntry.create(data);
     await loadData();
   };
 
   const handleDelete = async (id) => {
     setDeletingId(id);
     try {
-      await base44.entities.IncomeEntry.delete(id);
+      await localClient.entities.IncomeEntry.delete(id);
       setEntries((prev) => prev.filter((e) => e.id !== id));
     } finally {
       setDeletingId(null);
@@ -67,9 +67,9 @@ export default function Home() {
   const handleSaveCategories = async (cats) => {
     setCategories(cats);
     if (settingsId) {
-      await base44.entities.Settings.update(settingsId, { categories: cats });
+      await localClient.entities.Settings.update(settingsId, { categories: cats });
     } else {
-      const created = await base44.entities.Settings.create({ categories: cats });
+      const created = await localClient.entities.Settings.create({ categories: cats });
       setSettingsId(created.id);
     }
   };
@@ -77,13 +77,13 @@ export default function Home() {
   const fmt = (n) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
-      <div className="mx-auto max-w-3xl px-4 py-8 pb-24 sm:py-12">
+    <div>
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
         {/* Header */}
         <div className="mb-8 flex items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Summer Money Tracker</h1>
-            <p className="mt-1 text-sm text-slate-500">Track every dollar you earn and save as you go.</p>
+            <h1 className="text-2xl font-bold tracking-tight text-stone-900">Earnings</h1>
+            <p className="mt-1 text-sm text-stone-500">Track every dollar you earn and save as you go.</p>
           </div>
           <AllocationSettings categories={categories} onSave={handleSaveCategories} />
         </div>
@@ -123,10 +123,10 @@ export default function Home() {
 
         {/* Entry list */}
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-slate-700">Income History</h2>
+          <h2 className="mb-3 text-sm font-semibold text-stone-700">Income History</h2>
           {loading ? (
             <div className="flex justify-center py-12">
-              <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600" />
+              <div className="h-8 w-8 animate-spin rounded-full border-4 border-stone-200 border-t-[#5F7161]" />
             </div>
           ) : (
             <EntryList entries={entries} onDelete={handleDelete} deletingId={deletingId} />

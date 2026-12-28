@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from "react";
-import { base44 } from "@/api/base44Client";
+import { localClient } from "@/api/localClient";
 import { Wallet, Receipt, PiggyBank } from "lucide-react";
 import StatCard from "@/components/StatCard";
 import ExpenseForm from "@/components/ExpenseForm";
@@ -17,9 +17,9 @@ export default function Expenses() {
     setLoading(true);
     try {
       const [income, exp, settingsList] = await Promise.all([
-        base44.entities.IncomeEntry.list("-date", 500),
-        base44.entities.ExpenseEntry.list("-date", 500),
-        base44.entities.Settings.list(),
+        localClient.entities.IncomeEntry.list("-date", 500),
+        localClient.entities.ExpenseEntry.list("-date", 500),
+        localClient.entities.Settings.list(),
       ]);
       setIncomeEntries(income || []);
       setExpenses(exp || []);
@@ -47,14 +47,14 @@ export default function Expenses() {
   const remaining = spendable - spent;
 
   const handleAdd = async (data) => {
-    await base44.entities.ExpenseEntry.create(data);
+    await localClient.entities.ExpenseEntry.create(data);
     await loadData();
   };
 
   const handleDelete = async (id) => {
     setDeletingId(id);
     try {
-      await base44.entities.ExpenseEntry.delete(id);
+      await localClient.entities.ExpenseEntry.delete(id);
       setExpenses((prev) => prev.filter((e) => e.id !== id));
     } finally {
       setDeletingId(null);
@@ -64,12 +64,12 @@ export default function Expenses() {
   const fmt = (n) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
-      <div className="mx-auto max-w-3xl px-4 py-8 pb-24 sm:py-12">
+    <div>
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">Spending</h1>
-          <p className="mt-1 text-sm text-slate-500">Track what you spend and see what's left.</p>
+          <h1 className="text-2xl font-bold tracking-tight text-stone-900">Spending</h1>
+          <p className="mt-1 text-sm text-stone-500">Track what you spend and see what's left.</p>
         </div>
 
         {/* Stats */}
@@ -104,10 +104,10 @@ export default function Expenses() {
 
         {/* Expense list */}
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-slate-700">Expense History</h2>
+          <h2 className="mb-3 text-sm font-semibold text-stone-700">Expense History</h2>
           {loading ? (
             <div className="flex justify-center py-12">
-              <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600" />
+              <div className="h-8 w-8 animate-spin rounded-full border-4 border-stone-200 border-t-[#5F7161]" />
             </div>
           ) : (
             <ExpenseList expenses={expenses} onDelete={handleDelete} deletingId={deletingId} />

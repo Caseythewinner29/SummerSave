@@ -7,13 +7,13 @@ export default function NavBar() {
     "flex flex-1 flex-col items-center gap-1 py-3 text-xs font-medium transition-colors";
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-white/95 backdrop-blur">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-stone-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex max-w-3xl">
         <NavLink
           to="/"
           end
           className={({ isActive }) =>
-            `${base} ${isActive ? "text-emerald-600" : "text-slate-400"}`
+            `${base} ${isActive ? "text-[#5F7161]" : "text-stone-400"}`
           }
         >
           <Wallet className="h-5 w-5" />
@@ -22,7 +22,7 @@ export default function NavBar() {
         <NavLink
           to="/spending"
           className={({ isActive }) =>
-            `${base} ${isActive ? "text-emerald-600" : "text-slate-400"}`
+            `${base} ${isActive ? "text-[#5F7161]" : "text-stone-400"}`
           }
         >
           <Receipt className="h-5 w-5" />
