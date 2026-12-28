@@ -1,19 +1,19 @@
 # SummerSave
 
-Hi, I'm Casey, and I made SummerSave because summer money goes fast if you are not watching it.
+SummerSave is a personal-finance application I developed to track summer earnings, monitor spending, and allocate a defined percentage of income toward savings. Seasonal work can produce meaningful income over a short period, but without consistent records it is difficult to determine how much has been earned, spent, or retained.
 
-SummerSave tracks what I earn over the summer and automatically sets aside a percentage of it for savings. I log my income from work each day, log what I spend, and the app does the math on how much I should be putting away for my goals. No spreadsheets, no guessing at the end of August where it all went.
+The application allows daily income and expenses to be logged as they occur. Based on a user-selected savings percentage, it calculates the amount that should be set aside and tracks progress toward savings goals.
 
-What it does:
+## Features
 
-- **Income logging** - record what I earn each day I work.
-- **Expense tracking** - log what I spend so I can see where the money actually goes.
-- **Automatic savings split** - set the percentage I want to save and it calculates my set-aside for me.
-- **Goals** - save toward something specific instead of just watching a number.
+- **Income tracking:** Record earnings from each day of work.
+- **Expense tracking:** Document spending and identify where income is being allocated.
+- **Automatic savings calculation:** Apply a selected percentage to income to determine the amount to reserve.
+- **Savings goals:** Measure progress toward a defined financial objective.
 
-Earning money is the fun part. Keeping some of it is the hard part, and that is exactly what this app is for.
+I built SummerSave to bring structure to seasonal income management. By recording transactions consistently and separating savings at the point of earning, the application makes it easier to preserve a portion of summer income for future priorities.
 
-I originally built this on Base44 and copied the code here to GitHub so I have my own copy of it. The app still uses Base44 for its data and logins for now.
+The project was originally developed on Base44. Its source code is now maintained in this repository.
 
 ---
 
