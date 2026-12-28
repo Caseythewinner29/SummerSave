@@ -1,4 +1,23 @@
-# Base44 Project
+# SummerSave
+
+Hi, I'm Casey, and I made SummerSave because summer money goes fast if you are not watching it.
+
+SummerSave tracks what I earn over the summer and automatically sets aside a percentage of it for savings. I log my income from work each day, log what I spend, and the app does the math on how much I should be putting away for my goals. No spreadsheets, no guessing at the end of August where it all went.
+
+What it does:
+
+- **Income logging** - record what I earn each day I work.
+- **Expense tracking** - log what I spend so I can see where the money actually goes.
+- **Automatic savings split** - set the percentage I want to save and it calculates my set-aside for me.
+- **Goals** - save toward something specific instead of just watching a number.
+
+Earning money is the fun part. Keeping some of it is the hard part, and that is exactly what this app is for.
+
+I originally built this on Base44 and copied the code here to GitHub so I have my own copy of it. The app still uses Base44 for its data and logins for now.
+
+---
+
+## Running it locally
 
 Use this repository to run and edit the app locally, then publish changes back through Base44.
 
