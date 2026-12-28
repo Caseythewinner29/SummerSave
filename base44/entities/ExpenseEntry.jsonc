@@ -1,0 +1,38 @@
+{
+  "name": "ExpenseEntry",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "title": "Description",
+      "description": "Where you spent the money"
+    },
+    "amount": {
+      "type": "number",
+      "title": "Amount",
+      "description": "How much you spent"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "title": "Date",
+      "description": "When you spent it"
+    }
+  },
+  "required": [
+    "description",
+    "amount",
+    "date"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
