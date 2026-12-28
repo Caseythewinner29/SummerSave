@@ -1,0 +1,38 @@
+{
+  "name": "IncomeEntry",
+  "type": "object",
+  "properties": {
+    "description": {
+      "type": "string",
+      "title": "Description",
+      "description": "What you did to earn the money (e.g. WSD tips)"
+    },
+    "amount": {
+      "type": "number",
+      "title": "Amount",
+      "description": "How much you earned"
+    },
+    "date": {
+      "type": "string",
+      "format": "date",
+      "title": "Date",
+      "description": "When you earned it"
+    }
+  },
+  "required": [
+    "description",
+    "amount",
+    "date"
+  ],
+  "rls": {
+    "read": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "created_by_id": "{{user.id}}"
+    }
+  }
+}
