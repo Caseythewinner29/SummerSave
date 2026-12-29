@@ -77,7 +77,7 @@ export default function Home() {
   const fmt = (n) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
+    <div className="min-h-screen bg-gradient-to-b from-[#F6F8FC] to-[#EDF2F9]">
       <div className="mx-auto max-w-3xl px-4 py-8 pb-24 sm:py-12">
         {/* Header */}
         <div className="mb-8 flex items-start justify-between gap-3">
@@ -126,7 +126,7 @@ export default function Home() {
           <h2 className="mb-3 text-sm font-semibold text-slate-700">Income History</h2>
           {loading ? (
             <div className="flex justify-center py-12">
-              <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600" />
+              <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#D7E2F0] border-t-emerald-600" />
             </div>
           ) : (
             <EntryList entries={entries} onDelete={handleDelete} deletingId={deletingId} />

@@ -50,7 +50,7 @@ export default function AllocationSettings({ categories, onSave }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50">
+        <button className="flex items-center gap-1.5 rounded-lg border border-[#D7E2F0] bg-[#F6F8FC] px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-[#EDF2F9]">
           <SettingsIcon className="h-3.5 w-3.5" />
           Allocations
         </button>
@@ -105,7 +105,7 @@ export default function AllocationSettings({ categories, onSave }) {
           </Button>
         </div>
 
-        <div className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium ${overBudget ? "bg-red-50 text-red-600" : "bg-slate-100 text-slate-600"}`}>
+        <div className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium ${overBudget ? "bg-red-50 text-red-600" : "bg-[#EDF2F9] text-slate-600"}`}>
           <span>Allocated: {totalPct}%</span>
           <span>{overBudget ? "Over 100% — reduce some" : `${remaining}% spendable`}</span>
         </div>

@@ -3,13 +3,13 @@ import React from "react";
 // Original SummerSave shell colors: slate gradient, emerald accent.
 export default function Layout({ children }) {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100 text-slate-800">
+    <div className="min-h-screen bg-gradient-to-b from-[#F6F8FC] to-[#EDF2F9] text-slate-800">
       <style>{`
         body {
           font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
-          background: #f8fafc;
+          background: #F6F8FC;
         }
       `}</style>
 

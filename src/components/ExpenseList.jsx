@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 export default function ExpenseList({ expenses, onDelete, deletingId }) {
   if (!expenses || expenses.length === 0) {
     return (
-      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-white py-12 text-center">
+      <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#D7E2F0] bg-[#F6F8FC] py-12 text-center">
         <p className="text-sm font-medium text-slate-400">No expenses yet</p>
         <p className="mt-1 text-xs text-slate-400">Log what you spend above to track it</p>
       </div>
@@ -13,10 +13,10 @@ export default function ExpenseList({ expenses, onDelete, deletingId }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="divide-y divide-slate-100">
+    <div className="overflow-hidden rounded-2xl border border-[#D7E2F0] bg-[#F6F8FC] shadow-sm">
+      <div className="divide-y divide-[#D7E2F0]">
         {expenses.map((entry) => (
-          <div key={entry.id} className="flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-slate-50">
+          <div key={entry.id} className="flex items-center justify-between gap-4 px-5 py-3.5 transition-colors hover:bg-[#EDF2F9]">
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium text-slate-800">{entry.description}</p>
               <p className="text-xs text-slate-400">

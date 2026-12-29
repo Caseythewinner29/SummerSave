@@ -9,8 +9,8 @@ export default function StatCard({ label, value, sublabel, accent, icon: Icon })
         accent === "primary" && "bg-gradient-to-br from-emerald-500 to-teal-600 text-white border-emerald-400/20",
         accent === "savings" && "bg-gradient-to-br from-sky-500 to-indigo-600 text-white border-sky-400/20",
         accent === "danger" && "bg-gradient-to-br from-rose-500 to-red-600 text-white border-rose-400/20",
-        accent === "spendable" && "bg-white border-slate-200 text-slate-900",
-        !accent && "bg-white border-slate-200 text-slate-900"
+        accent === "spendable" && "bg-[#F6F8FC] border-[#D7E2F0] text-slate-900",
+        !accent && "bg-[#F6F8FC] border-[#D7E2F0] text-slate-900"
       )}
     >
       <div className="flex items-start justify-between">
@@ -26,7 +26,7 @@ export default function StatCard({ label, value, sublabel, accent, icon: Icon })
           )}
         </div>
         {Icon && (
-          <div className={cn("rounded-xl p-2", accent === "spendable" || !accent ? "bg-slate-100" : "bg-white/15")}>
+          <div className={cn("rounded-xl p-2", accent === "spendable" || !accent ? "bg-[#EDF2F9]" : "bg-[#F6F8FC]/15")}>
             <Icon className="h-5 w-5" />
           </div>
         )}

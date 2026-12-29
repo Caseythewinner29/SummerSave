@@ -28,7 +28,7 @@ export default function ExpenseForm({ onAdd }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <form onSubmit={handleSubmit} className="rounded-2xl border border-[#D7E2F0] bg-[#F6F8FC] p-5 shadow-sm">
       <h2 className="mb-4 text-sm font-semibold text-slate-700">Log New Expense</h2>
       <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto] sm:items-end">
         <div className="space-y-1.5">

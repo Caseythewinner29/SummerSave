@@ -7,7 +7,7 @@ export default function NavBar() {
     "flex flex-1 flex-col items-center gap-1 py-3 text-xs font-medium transition-colors";
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-white/95 backdrop-blur">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#D7E2F0] bg-[#F6F8FC]/95 backdrop-blur">
       <div className="mx-auto flex max-w-3xl">
         <NavLink
           to="/"
