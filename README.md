@@ -1,5 +1,7 @@
 # SummerSave
 
+**Live site:** [https://summersavebycasey.vercel.app](https://summersavebycasey.vercel.app)
+
 SummerSave is a personal-finance application I developed to track summer earnings, monitor spending, and allocate a defined percentage of income toward savings. Seasonal work can produce meaningful income over a short period, but without consistent records it is difficult to determine how much has been earned, spent, or retained.
 
 The application allows daily income and expenses to be logged as they occur. Based on a user-selected savings percentage, it calculates the amount that should be set aside and tracks progress toward savings goals.
