@@ -28,11 +28,11 @@ export default function ExpenseForm({ onAdd }) {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-      <h2 className="mb-4 text-sm font-semibold text-stone-700">Log New Expense</h2>
+    <form onSubmit={handleSubmit} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <h2 className="mb-4 text-sm font-semibold text-slate-700">Log New Expense</h2>
       <div className="grid gap-3 sm:grid-cols-[1fr_auto_auto] sm:items-end">
         <div className="space-y-1.5">
-          <Label htmlFor="expense-desc" className="text-xs text-stone-500">Where did you spend it?</Label>
+          <Label htmlFor="expense-desc" className="text-xs text-slate-500">Where did you spend it?</Label>
           <Input
             id="expense-desc"
             placeholder="e.g. Coffee shop"
@@ -42,7 +42,7 @@ export default function ExpenseForm({ onAdd }) {
           />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="expense-amount" className="text-xs text-stone-500">Amount ($)</Label>
+          <Label htmlFor="expense-amount" className="text-xs text-slate-500">Amount ($)</Label>
           <Input
             id="expense-amount"
             type="number"
@@ -56,7 +56,7 @@ export default function ExpenseForm({ onAdd }) {
           />
         </div>
         <div className="space-y-1.5">
-          <Label htmlFor="expense-date" className="text-xs text-stone-500">Date</Label>
+          <Label htmlFor="expense-date" className="text-xs text-slate-500">Date</Label>
           <Input
             id="expense-date"
             type="date"
@@ -70,7 +70,7 @@ export default function ExpenseForm({ onAdd }) {
       <Button
         type="submit"
         disabled={saving || !description.trim() || !amount}
-        className="mt-4 w-full bg-[#5F7161] text-white hover:bg-[#4F6052] sm:w-auto"
+        className="mt-4 w-full bg-rose-600 text-white hover:bg-rose-700 sm:w-auto"
       >
         {saving ? <Loader2 className="h-4 w-4 animate-spin" /> : <Plus className="h-4 w-4" />}
         Add Expense

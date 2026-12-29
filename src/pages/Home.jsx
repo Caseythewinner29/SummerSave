@@ -77,13 +77,13 @@ export default function Home() {
   const fmt = (n) => `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 
   return (
-    <div>
-      <div className="mx-auto max-w-3xl px-4 py-8 sm:py-10">
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 to-slate-100">
+      <div className="mx-auto max-w-3xl px-4 py-8 pb-24 sm:py-12">
         {/* Header */}
         <div className="mb-8 flex items-start justify-between gap-3">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-stone-900">Earnings</h1>
-            <p className="mt-1 text-sm text-stone-500">Track every dollar you earn and save as you go.</p>
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900">Earnings</h1>
+            <p className="mt-1 text-sm text-slate-500">Track every dollar you earn and save as you go.</p>
           </div>
           <AllocationSettings categories={categories} onSave={handleSaveCategories} />
         </div>
@@ -123,10 +123,10 @@ export default function Home() {
 
         {/* Entry list */}
         <div>
-          <h2 className="mb-3 text-sm font-semibold text-stone-700">Income History</h2>
+          <h2 className="mb-3 text-sm font-semibold text-slate-700">Income History</h2>
           {loading ? (
             <div className="flex justify-center py-12">
-              <div className="h-8 w-8 animate-spin rounded-full border-4 border-stone-200 border-t-[#5F7161]" />
+              <div className="h-8 w-8 animate-spin rounded-full border-4 border-slate-200 border-t-emerald-600" />
             </div>
           ) : (
             <EntryList entries={entries} onDelete={handleDelete} deletingId={deletingId} />

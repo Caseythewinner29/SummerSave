@@ -50,7 +50,7 @@ export default function AllocationSettings({ categories, onSave }) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <button className="flex items-center gap-1.5 rounded-lg border border-stone-200 bg-white px-3 py-1.5 text-xs font-medium text-stone-600 transition-colors hover:bg-stone-50">
+        <button className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-50">
           <SettingsIcon className="h-3.5 w-3.5" />
           Allocations
         </button>
@@ -59,7 +59,7 @@ export default function AllocationSettings({ categories, onSave }) {
         <DialogHeader>
           <DialogTitle>Allocation Settings</DialogTitle>
         </DialogHeader>
-        <p className="text-xs text-stone-500">
+        <p className="text-xs text-slate-500">
           Define what to do with your earnings. Each category takes its percentage of your total.
         </p>
 
@@ -67,7 +67,7 @@ export default function AllocationSettings({ categories, onSave }) {
           {local.map((cat, index) => (
             <div key={index} className="flex items-end gap-2">
               <div className="flex-1 space-y-1">
-                <Label className="text-xs text-stone-400">Category</Label>
+                <Label className="text-xs text-slate-400">Category</Label>
                 <Input
                   placeholder="e.g. Invest"
                   value={cat.name}
@@ -75,7 +75,7 @@ export default function AllocationSettings({ categories, onSave }) {
                 />
               </div>
               <div className="w-20 space-y-1">
-                <Label className="text-xs text-stone-400">%</Label>
+                <Label className="text-xs text-slate-400">%</Label>
                 <Input
                   type="number"
                   min="0"
@@ -87,7 +87,7 @@ export default function AllocationSettings({ categories, onSave }) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="h-10 w-10 shrink-0 text-stone-400 hover:text-[#A15C4D] hover:bg-[#F3E9E5]"
+                className="h-10 w-10 shrink-0 text-slate-400 hover:text-red-500 hover:bg-red-50"
                 onClick={() => removeCategory(index)}
               >
                 <Trash2 className="h-4 w-4" />
@@ -96,7 +96,7 @@ export default function AllocationSettings({ categories, onSave }) {
           ))}
 
           {local.length === 0 && (
-            <p className="py-4 text-center text-xs text-stone-400">No categories yet — add one below.</p>
+            <p className="py-4 text-center text-xs text-slate-400">No categories yet — add one below.</p>
           )}
 
           <Button variant="outline" size="sm" onClick={addCategory} className="w-full border-dashed">
@@ -105,13 +105,13 @@ export default function AllocationSettings({ categories, onSave }) {
           </Button>
         </div>
 
-        <div className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium ${overBudget ? "bg-[#F3E9E5] text-[#A15C4D]" : "bg-stone-100 text-stone-600"}`}>
+        <div className={`flex items-center justify-between rounded-lg px-3 py-2 text-xs font-medium ${overBudget ? "bg-red-50 text-red-600" : "bg-slate-100 text-slate-600"}`}>
           <span>Allocated: {totalPct}%</span>
           <span>{overBudget ? "Over 100% — reduce some" : `${remaining}% spendable`}</span>
         </div>
 
         <DialogFooter>
-          <Button onClick={handleSave} className="bg-[#5F7161] hover:bg-[#4F6052] text-white">
+          <Button onClick={handleSave} className="bg-emerald-600 hover:bg-emerald-700">
             Save Categories
           </Button>
         </DialogFooter>
